@@ -1,0 +1,13 @@
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[plugins]]
+  package = "@netlify/plugin-functions-install-core"
+
+# (Opcional) Redirecciones de SPA / PWA
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

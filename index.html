@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestor de Seguros de Coche</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>Gestor de Seguros de Coche</h1>
+  <div class="header-actions">
+    <button id="themeToggle" title="Cambiar tema">🎨 Tema</button>
+    <button id="installBtn" title="Instalar en tu PC">⬇️ Instalar</button>
+    <button id="printBtn" title="Imprimir informe">🖨️ Imprimir</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="settings card">
+    <h2>Configuración</h2>
+    <div class="grid">
+      <label>Email para avisos
+        <input type="email" id="notifyEmail" placeholder="tu@email.com" required>
+      </label>
+      <label>Antelación del aviso (días)
+        <input type="number" id="leadDays" min="1" value="45">
+      </label>
+    </div>
+    <div class="settings-actions"><button id="saveSettings">Guardar configuración</button><button id="testEmailBtn" class="secondary" title="Enviar un email de prueba">✉️ Enviar email de prueba</button></div>
+    <p class="hint">Los datos se guardan localmente en tu navegador. Los emails se envían vía una función de Netlify usando Mailgun.</p>
+  </section>
+
+  <section class="form card">
+    <h2>Nueva póliza</h2>
+    <form id="policyForm">
+      <div class="grid">
+        <label>Compañía
+          <input type="text" id="company" required>
+        </label>
+        <label>Número de póliza
+          <input type="text" id="policyNumber" required>
+        </label>
+        <label>Fecha de efecto
+          <input type="date" id="effectiveDate" required>
+        </label>
+        <label>Matrícula
+          <input type="text" id="plate" placeholder="1234-ABC" required>
+        </label>
+        <label>Riesgo
+          <input type="text" id="risk" placeholder="Terceros, Todo riesgo..." required>
+        </label>
+        <label>Modelo
+          <input type="text" id="model" placeholder="Marca y modelo" required>
+        </label>
+        <label>Periodicidad
+          <select id="periodicity" required>
+            <option value="anual">Anual</option>
+            <option value="semestral">Semestral</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit">Guardar póliza</button>
+        <button type="reset" id="resetForm" class="secondary">Limpiar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="list card">
+    <h2>Pólizas</h2>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Buscar por compañía, matrícula o póliza...">
+      <button id="exportBtn" class="secondary">Exportar JSON</button>
+      <label class="file-input">Importar JSON
+        <input type="file" id="importInput" accept="application/json">
+      </label>
+    </div>
+    <table id="policiesTable">
+      <thead>
+        <tr>
+          <th>Compañía</th>
+          <th>Nº póliza</th>
+          <th>Matricula</th>
+          <th>Riesgo</th>
+          <th>Modelo</th>
+          <th>Efecto</th>
+          <th>Periodicidad</th>
+          <th>Vencimiento</th>
+          <th>Recordatorio</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <small>Hecho para Netlify · PWA instalable · Mailgun para avisos</small>
+</footer>
+
+<script src="./assets/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
+</body>
+</html>
